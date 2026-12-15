@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>[Simulación] Cómo hemos investigado el bulo del agua contaminada · El Faro de Puerto Vera</title>
+<meta name="description" content="Metodología del análisis de redes sobre el bulo del agua contaminada, con el paso a paso en Gephi. Pieza de práctica de un medio ficticio (NewsroomLab IA, Universidad Isabel I). No describe hechos reales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/actividad.css">
+<style>
+.article .body ol, .article .body ul { font-size: 18px; line-height: 1.55; margin: 0 0 18px; padding-left: 24px; }
+.article .body li { margin-bottom: 8px; }
+.article .body h3 { font-family: var(--sans); font-size: 15px; text-transform: uppercase; letter-spacing: .06em; margin: 26px 0 8px; }
+.article .body pre { background: var(--paper); border-left: 3px solid var(--link); padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 0 0 20px; }
+.article .body code { font: 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--paper); padding: 1px 4px; }
+.article .body pre code { background: none; padding: 0; font-size: 13px; }
+.menu { font-family: var(--sans); font-size: .9em; font-weight: 600; white-space: nowrap; }
+.tip { font-family: var(--sans); font-size: 15px; background: var(--paper); border-left: 3px solid var(--ink); padding: 10px 14px; margin: 0 0 20px; }
+.toc { font-family: var(--sans); font-size: 15px; border-top: 3px solid var(--ink); background: var(--paper); padding: 12px 16px; margin: 0 0 24px; }
+.toc h2 { font: 700 12px var(--sans) !important; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 6px !important; }
+.toc ol { margin: 0; padding-left: 20px; }
+.toc a { text-decoration: underline; }
+table.plain td:first-child { white-space: nowrap; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="sim-bar" role="note">
+  <div class="wrap">
+    <strong>SIMULACIÓN</strong>
+    <span>Medio ficticio con fines docentes (Proyecto de Innovación Docente NewsroomLab IA, Universidad Isabel I). Puerto Vera no existe y nada de lo publicado aquí es información sobre hechos reales.</span>
+    <a href="sobre.html">Qué es este medio</a>
+  </div>
+</div>
+
+<header class="wrap">
+  <div class="masthead" style="padding-top:14px">
+    <a href="index.html"><h1 style="font-size:clamp(30px,5vw,46px)">El Faro de Puerto Vera</h1></a>
+  </div>
+</header>
+
+<nav class="mainnav" aria-label="Secciones" style="margin-top:10px;border-top:1px solid #121212">
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">Portada</a></li>
+      <li><a href="index.html#local">Local</a></li>
+      <li><a href="index.html#local">Política</a></li>
+      <li><a href="index.html#datos">Datos</a></li>
+      <li><a href="index.html#verificacion">Verificación</a></li>
+      <li><a href="index.html#investigacion">Investigación</a></li>
+      <li><a href="index.html#cultura">Cultura</a></li>
+      <li><a href="index.html#opinion">Opinión</a></li>
+      <li class="sep" aria-hidden="true"></li>
+      <li><a href="puerto-vera.html">La ciudad</a></li>
+      <li><a href="index.html#aula" class="about">Actividades del aula</a></li>
+      <li><a href="sobre.html" class="about">Sobre este medio</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+  <article class="article wide">
+    <p class="kicker">Datos · Metodología <span class="badge-sim">Simulación</span> <span class="badge-act">Análisis de redes · Práctica</span></p>
+    <h1 class="hl hl-xl">Cómo hemos investigado el bulo del agua contaminada</h1>
+    <p class="dek">Qué datos recogimos, cómo convertimos una conversación en una red, qué mide cada indicador y cómo puedes repetir todo el análisis con Gephi, un programa gratuito de análisis de redes.</p>
+
+    <div class="meta">
+      <span>Por <strong>Redacción</strong> (pieza del profesorado)</span>
+      <span>22 de octubre de 2026, 9:00 · 12 min</span>
+    </div>
+
+    <div class="inline-sim">
+      <strong>Pieza de práctica en un medio simulado</strong>
+      Esta pieza es un material de aula. Las cuentas, las interacciones y los datos son ficticios y sintéticos, y forman parte de un escenario didáctico. Las publicaciones citadas no existen en ninguna red social.
+    </div>
+
+    <div class="share-row">
+      <span>Compartir:</span>
+      <button type="button" id="copy-link">Copiar enlace</button>
+      <span id="copy-ok" class="ok" role="status" aria-live="polite"></span>
+    </div>
+
+    <nav class="toc" aria-label="Contenido">
+      <h2>En esta pieza</h2>
+      <ol>
+        <li><a href="#pregunta">La pregunta</a></li>
+        <li><a href="#datos">Los datos</a></li>
+        <li><a href="#red">De la conversación a la red</a></li>
+        <li><a href="#metricas">Qué mide cada indicador</a></li>
+        <li><a href="#gephi">Paso a paso en Gephi</a></li>
+        <li><a href="#python">La alternativa con Python</a></li>
+        <li><a href="#limites">Lo que este análisis no dice</a></li>
+      </ol>
+    </nav>
+
+    <div class="body">
+      <p>Esta pieza explica el método de <a href="2026-10-red-bulo-agua-contaminada.html">«Así viajó el bulo del agua contaminada»</a>, el gráfico interactivo en el que reconstruimos cómo se difundió el mensaje que aseguraba que el agua de El Varadero y Los Molinos sigue contaminada desde el corte del 2 de octubre. La publicamos por transparencia y para que cualquiera pueda comprobar, discutir o repetir nuestro trabajo.</p>
+
+      <h2 id="pregunta">1. La pregunta</h2>
+      <p>Cuando un bulo se extiende, la pregunta habitual es cuántas veces se ha compartido. A la sección de Verificación le interesaba otra: <strong>quién</strong> lo difundió, <strong>quién</strong> lo frenó y <strong>por dónde</strong> pasó de un grupo de personas a otro. Para responderla no basta con contar mensajes: hay que mirar las relaciones entre cuentas. Eso es el análisis de redes sociales.</p>
+
+      <h2 id="datos">2. Los datos</h2>
+      <p>Recogimos las interacciones públicas sobre el bulo durante 48 horas, el 19 y el 20 de octubre: cada vez que una cuenta retuiteó o mencionó a otra en una publicación relacionada con el agua contaminada. El resultado son <strong>185 cuentas</strong> y <strong>896 relaciones</strong> entre ellas, guardadas en dos tablas.</p>
+
+      <table class="plain">
+        <thead><tr><th>Tabla</th><th>Qué contiene</th><th>Columnas</th></tr></thead>
+        <tbody>
+          <tr><td>Nodos</td><td>Una fila por cuenta</td><td><code>Id</code>, <code>Label</code> (nombre de la cuenta), <code>tipo_cuenta</code>, <code>grupo_original</code>, <code>postura_bulo</code>, <code>seguidores</code>, <code>antiguedad_dias</code>, <code>verificada</code></td></tr>
+          <tr><td>Aristas</td><td>Una fila por relación entre dos cuentas</td><td><code>Source</code> (quien retuitea o menciona), <code>Target</code> (quien es retuiteado o mencionado), <code>Type</code>, <code>Weight</code> (número de veces)</td></tr>
+        </tbody>
+      </table>
+
+      <p>Clasificamos cada cuenta a mano según su tipo (particular, colectivo vecinal, medio, verificador, institución o automatizada) y su postura ante el bulo (lo comparte, lo desmiente o no se posiciona). Consideramos <strong>automatizadas</strong> las cuentas con menos de 60 días de antigüedad, casi ningún seguidor y un patrón repetitivo de retuits. Es un criterio orientativo, no una prueba.</p>
+
+      <div class="tip"><strong>Descarga los datos:</strong> <a href="https://github.com/javicanton/practica_SNA/blob/main/datos/nodos.csv">nodos.csv</a> · <a href="https://github.com/javicanton/practica_SNA/blob/main/datos/aristas.csv">aristas.csv</a> · <a href="https://github.com/javicanton/practica_SNA/blob/main/datos/red_bulo_puertovera.gexf">red_bulo_puertovera.gexf</a> (formato de Gephi). Son datos sintéticos generados para la práctica.</div>
+
+      <h2 id="red">3. De la conversación a la red</h2>
+      <p>Una red tiene dos elementos: los <strong>nodos</strong> (aquí, las cuentas) y las <strong>aristas</strong> (aquí, los retuits y las menciones). Tomamos dos decisiones que condicionan todo lo demás:</p>
+      <ul>
+        <li><strong>La red es dirigida.</strong> No es lo mismo que una vecina retuitee a El Faro que al revés. La flecha va de quien difunde a quien es difundido, es decir, en el sentido en que se entrega la atención.</li>
+        <li><strong>La red es ponderada.</strong> Si una cuenta retuitea a otra cinco veces, la arista tiene peso 5. El peso ayuda a que las relaciones intensas cuenten más al colocar los nodos y al detectar comunidades.</li>
+      </ul>
+
+      <h2 id="metricas">4. Qué mide cada indicador</h2>
+      <table class="plain">
+        <thead><tr><th>Indicador</th><th>Qué mide</th><th>Qué nos dijo en este caso</th></tr></thead>
+        <tbody>
+          <tr><td>Grado de entrada</td><td>Cuántas cuentas distintas difunden a una cuenta. Es la atención recibida.</td><td>@la_verdad_oculta, origen del bulo, recibió atención de 63 cuentas, muy por delante de @elfaropv (34).</td></tr>
+          <tr><td>Grado de salida</td><td>A cuántas cuentas distintas difunde una cuenta. Es su actividad.</td><td>Lo encabezan 20 cuentas automatizadas, con unas diez aristas de salida cada una y casi ninguna de entrada.</td></tr>
+          <tr><td>PageRank</td><td>La importancia de una cuenta según la importancia de quienes la difunden.</td><td>@ayto_puertovera sube al segundo puesto aunque recibe menos atención: la recibe de cuentas relevantes, no de bots.</td></tr>
+          <tr><td>Intermediación</td><td>Qué parte de los caminos más cortos entre otras cuentas pasa por una cuenta. Identifica los puentes.</td><td>Cuentas modestas, como @teresa92 (solo 9 vínculos) o @tia_merche_63 (380 seguidores), conectan comunidades que de otro modo no se oirían.</td></tr>
+          <tr><td>Cercanía</td><td>Lo cerca que está una cuenta, de media, del resto.</td><td>Útil para saber a quién le llega antes la información.</td></tr>
+          <tr><td>Componentes</td><td>Subredes desconectadas entre sí.</td><td>Un componente gigante de 176 cuentas, un grupo aislado de 6 y 3 cuentas sin interacciones.</td></tr>
+          <tr><td>Modularidad</td><td>Si la red se divide en comunidades densas por dentro y poco conectadas por fuera (de -0,5 a 1).</td><td>0,66: una estructura comunitaria muy clara, con siete grupos principales.</td></tr>
+        </tbody>
+      </table>
+      <p>Las comunidades detectadas por el algoritmo coinciden casi exactamente con los grupos que conocíamos (vecinos de El Varadero, vecinos de Los Molinos, medios, verificadores e instituciones). La excepción es reveladora: el algoritmo fusiona en una sola comunidad las cuentas conspirativas y los bots, porque los bots solo interactúan con ellas. <strong>El algoritmo detecta patrones de conexión, no la naturaleza de las cuentas.</strong></p>
+
+      <h2 id="gephi">5. Paso a paso en Gephi</h2>
+      <p><a href="https://gephi.org">Gephi</a> es un programa libre y gratuito para visualizar y analizar redes. Estos son los pasos que seguimos (versión 0.10 o posterior). Los nombres de los menús aparecen en español y, entre paréntesis, en inglés.</p>
+
+      <h3>5.1. Importar las dos tablas</h3>
+      <ol>
+        <li>Crea un proyecto nuevo y abre la pestaña <span class="menu">Laboratorio de datos (Data Laboratory)</span>.</li>
+        <li>Pulsa <span class="menu">Importar hoja de cálculo (Import Spreadsheet)</span>, elige <code>nodos.csv</code> e indica que es una <span class="menu">tabla de nodos</span>, con separador coma y codificación UTF-8. Comprueba que <code>seguidores</code> y <code>antiguedad_dias</code> se importan como números enteros (<em>Integer</em>).</li>
+        <li>Repite con <code>aristas.csv</code> como <span class="menu">tabla de aristas</span>. En la última pantalla elige <span class="menu">Añadir al espacio de trabajo existente (Append to existing workspace)</span>. Si eliges un espacio nuevo, las aristas quedarán separadas de los atributos de las cuentas.</li>
+        <li>En la <span class="menu">Vista general (Overview)</span> deben aparecer 185 nodos y 896 aristas, en un grafo dirigido.</li>
+      </ol>
+      <div class="tip">¿Problemas con la importación? Abre directamente <code>red_bulo_puertovera.gexf</code> con <span class="menu">Archivo &gt; Abrir</span>.</div>
+
+      <h3>5.2. Dar forma a la red: el layout</h3>
+      <p>Al importar, Gephi coloca los nodos al azar y la red parece una bola de pelo. Un algoritmo de distribución (<em>layout</em>) los recoloca: los nodos se repelen entre sí y las aristas los atraen como muelles, de modo que las cuentas muy conectadas acaban juntas.</p>
+      <ol>
+        <li>En el panel <span class="menu">Distribución (Layout)</span> elige <strong>ForceAtlas 2</strong>.</li>
+        <li>Ajusta <span class="menu">Escalado (Scaling)</span> a 10, activa <span class="menu">Disuadir hubs (Dissuade Hubs)</span> y deja la <span class="menu">influencia del peso de las aristas</span> en 1.</li>
+        <li>Pulsa <span class="menu">Ejecutar (Run)</span>, espera a que la red se estabilice y pulsa <span class="menu">Parar (Stop)</span>.</li>
+        <li>Activa <span class="menu">Evitar el solapamiento (Prevent Overlap)</span> y ejecuta unos segundos más. Termina con <strong>Noverlap</strong> y <strong>Ajuste de etiquetas (Label Adjust)</strong>.</li>
+      </ol>
+      <p>La posición exacta de un nodo no significa nada; lo que importa es la proximidad relativa. Si pruebas otros algoritmos, como Fruchterman Reingold o Yifan Hu, cambiará el aspecto, pero no la estructura.</p>
+
+      <h3>5.3. Calcular los indicadores</h3>
+      <p>En el panel <span class="menu">Estadísticas (Statistics)</span> ejecuta, en este orden:</p>
+      <table class="plain">
+        <thead><tr><th>Botón</th><th>Qué calcula</th><th>Ajustes</th></tr></thead>
+        <tbody>
+          <tr><td>Grado medio (Average Degree)</td><td>Grado de entrada, de salida y total</td><td>Ninguno</td></tr>
+          <tr><td>Grado medio con pesos (Avg. Weighted Degree)</td><td>Lo mismo, sumando pesos</td><td>Ninguno</td></tr>
+          <tr><td>Diámetro de la red (Network Diameter)</td><td>Intermediación, cercanía, excentricidad y diámetro</td><td>Dirigido</td></tr>
+          <tr><td>Componentes conexos (Connected Components)</td><td>Subredes desconectadas</td><td>Dirigido</td></tr>
+          <tr><td>PageRank</td><td>Importancia según quién te enlaza</td><td>Valores por defecto, con pesos</td></tr>
+          <tr><td>Modularidad (Modularity)</td><td>Comunidades (algoritmo de Louvain)</td><td>Resolución 1,0 y usar pesos</td></tr>
+        </tbody>
+      </table>
+      <p>Cada resultado se guarda como una columna nueva en el <span class="menu">Laboratorio de datos</span>, donde puedes ordenar las cuentas por cualquier indicador. La modularidad tiene un componente aleatorio: si la repites, el número de comunidades puede variar ligeramente. Prueba también con resoluciones de 0,5 y 2,0. Verás que <strong>el número de comunidades es una decisión del analista</strong>, no un dato.</p>
+
+      <h3>5.4. Tamaño y color</h3>
+      <ol>
+        <li>En el panel <span class="menu">Apariencia (Appearance)</span>, elige <span class="menu">Nodos &gt; Tamaño &gt; Ranking</span> y un indicador (por ejemplo, grado de entrada, con tamaños de 5 a 40).</li>
+        <li>Elige <span class="menu">Nodos &gt; Color &gt; Partición &gt; Modularity Class</span> para colorear por comunidad, o <code>postura_bulo</code> para ver por dónde circulan el bulo y el desmentido.</li>
+        <li>Alterna el tamaño entre grado de entrada, PageRank e intermediación. Las cuentas que crecen mucho con la intermediación y poco con el grado son los puentes.</li>
+      </ol>
+
+      <h3>5.5. Filtrar</h3>
+      <p>En el panel <span class="menu">Filtros (Filters)</span>, arrastra un filtro a <span class="menu">Consultas (Queries)</span> y pulsa <span class="menu">Filtrar</span>:</p>
+      <ul>
+        <li><span class="menu">Topología &gt; Componente gigante</span>: oculta el grupo aislado y las cuentas sin interacciones.</li>
+        <li><span class="menu">Topología &gt; Rango de grado</span>: con un mínimo de 10, deja solo el esqueleto de la red.</li>
+        <li><span class="menu">Atributos &gt; Partición &gt; tipo_cuenta</span>: muestra solo las cuentas automatizadas y verás a quién amplifican.</li>
+      </ul>
+
+      <h3>5.6. Exportar</h3>
+      <p>En la pestaña <span class="menu">Previsualización (Preview)</span>, activa las aristas curvas con color de origen y opacidad del 50 %, y las etiquetas con tamaño proporcional. Pulsa <span class="menu">Actualizar (Refresh)</span> y exporta en SVG o PDF para editar el gráfico, o en PNG para publicarlo.</p>
+
+      <p>La <a href="https://github.com/javicanton/practica_SNA/blob/main/guia/practica_gephi_SNA.md">guía completa de la práctica</a> desarrolla cada paso, con preguntas para interpretar los resultados.</p>
+
+      <h2 id="python">6. La alternativa con Python</h2>
+      <p>Los indicadores del gráfico interactivo se calcularon con la biblioteca NetworkX de Python. Este es el núcleo del cálculo:</p>
+<pre><code>import pandas as pd, networkx as nx
+
+nodos = pd.read_csv("nodos.csv")
+aristas = pd.read_csv("aristas.csv")
+
+G = nx.from_pandas_edgelist(aristas, "Source", "Target",
+                            edge_attr="Weight", create_using=nx.DiGraph)
+G.add_nodes_from(nodos["Id"])          # incluye las cuentas sin interacciones
+
+pagerank = nx.pagerank(G, weight="Weight")
+intermediacion = nx.betweenness_centrality(G)
+comunidades = nx.community.louvain_communities(
+    G.to_undirected(), weight="Weight", resolution=1, seed=1)</code></pre>
+      <p>El <a href="https://colab.research.google.com/github/javicanton/practica_SNA/blob/main/notebooks/practica_SNA_colab.ipynb">cuaderno de Google Colab</a> recorre todo el análisis sin instalar nada y exporta un archivo para abrirlo en Gephi.</p>
+
+      <h2 id="limites">7. Lo que este análisis no dice</h2>
+      <ul>
+        <li><strong>Retuitear no es apoyar.</strong> Algunas cuentas verificadoras mencionan a @la_verdad_oculta para desmentirla. Por eso analizamos la postura de cada cuenta por separado.</li>
+        <li><strong>Es una foto de 48 horas</strong> de la conversación pública. No incluye los grupos de WhatsApp, donde nació el primer audio el día del corte.</li>
+        <li><strong>La detección de bots es orientativa.</strong> Una cuenta nueva y muy activa puede ser una persona real.</li>
+        <li><strong>Las comunidades dependen de los parámetros.</strong> Con otra resolución, el algoritmo dibuja otras fronteras.</li>
+        <li><strong>La posición en el gráfico no es un dato.</strong> Dos cuentas cercanas en el dibujo no tienen por qué estar conectadas.</li>
+      </ul>
+    </div>
+
+    <aside class="sidebox" aria-label="Relacionadas">
+      <h2>Relacionadas</h2>
+      <ul>
+        <li><a href="2026-10-red-bulo-agua-contaminada.html">Así viajó el bulo del agua contaminada: 185 cuentas y 896 interacciones en 48 horas</a></li>
+        <li><a href="2026-10-reportaje-charo-palomo-whatsapp.html">Charo Palomo, la vecina que avisó a media ciudad antes que el Ayuntamiento</a></li>
+        <li><a href="noticia.html">Un corte de agua deja sin suministro a tres barrios de Puerto Vera durante doce horas</a></li>
+      </ul>
+    </aside>
+
+    <section class="brief-card" aria-label="Ficha de la actividad">
+      <h2>Ficha de la actividad</h2>
+      <dl>
+        <dt>Actividad</dt><dd>Análisis de redes sociales · Práctica</dd>
+        <dt>Uso</dt><dd>Pieza de metodología que acompaña al gráfico interactivo. Sigue el paso a paso para replicar el análisis con Gephi o con Python.</dd>
+        <dt>Autoría</dt><dd>Profesorado</dd>
+        <dt>Materiales</dt><dd>Red sintética generada por código (185 cuentas, 896 interacciones) y revisada por el docente.</dd>
+        <dt>Elementos simulados</dt><dd>Cuentas, publicaciones, interacciones, seguidores y posturas (todos sintéticos).</dd>
+        <dt>Importante</dt><dd>Los menús de Gephi pueden variar ligeramente según la versión instalada.</dd>
+      </dl>
+      <p style="margin:12px 0 0"><a class="inl" href="https://github.com/javicanton/practica_SNA" style="text-decoration:underline">Datos y materiales de la práctica</a></p>
+    </section>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-name">El Faro de Puerto Vera</p>
+    <div class="legal">
+      <strong>Aviso:</strong> este sitio es un medio ficticio creado como recurso docente del Proyecto de Innovación Docente <em>NewsroomLab IA</em> (Grado en Periodismo, Universidad Isabel I, curso 2026-2027). Puerto Vera, sus instituciones, empresas y personas son inventadas; cualquier parecido con la realidad es casual. Los contenidos son ejercicios del alumnado y del profesorado y no constituyen información periodística sobre hechos reales. Parte de los materiales de partida se han generado con inteligencia artificial.
+    </div>
+    <nav aria-label="Pie">
+      <a href="sobre.html">Sobre este medio</a>
+      <a href="sobre.html#normas">Normas de publicación</a>
+      <a href="sobre.html#retirada">Solicitar la retirada de una pieza</a>
+      <a href="puerto-vera.html">Enciclopedia de Puerto Vera</a>
+      <a href="https://github.com/javicanton/practica_SNA">Datos y materiales de la práctica</a>
+    </nav>
+    <p style="margin-top:14px">Prototipo · NewsroomLab IA · 2026</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var b = document.getElementById('copy-link');
+  if (!b) return;
+  b.addEventListener('click', function () {
+    var ok = document.getElementById('copy-ok');
+    function done(t) { ok.textContent = t; setTimeout(function () { ok.textContent = ''; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href.split('#')[0]).then(function () { done('Enlace copiado'); }, function () { done('No se pudo copiar'); });
+    } else { done('Copia la dirección desde la barra del navegador'); }
+  });
+})();
+</script>
+</body>
+</html>
